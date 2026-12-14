@@ -10,7 +10,7 @@ SE3306 · 现代 Web 前端框架与工程化
 | SSR | [打开服务端渲染](https://se3306-exp1-reece20.reecexiaohao.chatgpt.site/ssr) | http://127.0.0.1:3000/ | [server.js](lab1-ssr/server.js) |
 | SSG | [打开静态页面](https://se3306-exp1-reece20.reecexiaohao.chatgpt.site/ssg) | http://127.0.0.1:8080/ | [build-ssg.js](lab1-ssg/build-ssg.js) |
 
-[GitHub 公开仓库](https://github.com/greenlasso/se3306-exp1) · [AI 使用声明](AI%20使用声明.md) · [本机测量说明](results/README.md)
+[代码截图（7 张）](code-screenshots/README.md) · [GitHub 公开仓库](https://github.com/greenlasso/se3306-exp1) · [AI 使用声明](AI%20使用声明.md) · [本机测量说明](results/README.md)
 
 ## 一、环境与运行
 
