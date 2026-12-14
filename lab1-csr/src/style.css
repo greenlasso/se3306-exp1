@@ -1,0 +1,30 @@
+* { box-sizing: border-box }
+body { margin:0; background:#f5f6f2; color:#162e30; font:16px/1.5 system-ui,"Microsoft YaHei",sans-serif }
+main { width:min(1120px,92%); margin:0 auto 40px }
+header,.banner,.heading,.banner>div:first-child { display:flex; align-items:center; gap:16px }
+header,.banner { justify-content:space-between }
+header { padding:20px 0 }
+i { margin:0 8px; color:#11816d }
+small,p { color:#48605e }
+.banner { background:#0d393a; border-radius:18px; padding:22px 32px; color:white;
+  background-image:repeating-radial-gradient(circle at 56% 185%,transparent 0 14px,#ffffff0d 15px 16px) }
+strong { font:700 clamp(42px,6vw,68px)/1.1 system-ui; letter-spacing:-.04em; color:#a5f1cd }
+em { font:600 19px system-ui }
+.clock { font-size:13px; color:#c3e7dc }
+time { display:block; font:600 16px/1.8 monospace; color:white }
+.heading { padding:20px 0 14px; min-height:74px }
+h1,h2,p { margin:0 }
+h1 { font-size:24px }
+button { margin-left:auto; font:inherit; font-size:14px; padding:7px 14px; border:1px solid #0f6559; color:#10594e; border-radius:20px; background:white; cursor:pointer }
+button:hover,button:focus-visible { color:white; background:#10594e }
+.grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px }
+article { display:flex; gap:16px; padding:17px 20px; background:white; border:1px solid #dbe3dc; border-radius:12px }
+span { color:#08745f; font:bold 16px/1.65 monospace }
+h2 { font-size:17px }
+p { font-size:14px; margin-top:4px }
+@media(max-width:860px) {
+  .grid { grid-template-columns:1fr }
+  .banner { flex-direction:column; align-items:flex-start; padding:22px }
+  .heading,header { gap:8px; flex-wrap:wrap }
+  article { padding:16px; gap:12px }
+}

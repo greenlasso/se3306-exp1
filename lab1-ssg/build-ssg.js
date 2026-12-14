@@ -1,0 +1,8 @@
+const fs = require('node:fs')
+const path = require('node:path')
+const page = require('./page')
+const dist = path.join(__dirname, 'dist')
+const time = new Date().toISOString()
+fs.mkdirSync(dist, { recursive: true })
+fs.writeFileSync(path.join(dist, 'index.html'), page(time), 'utf8')
+console.log('已生成 dist/index.html · ' + time)

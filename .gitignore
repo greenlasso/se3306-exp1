@@ -1,0 +1,8 @@
+node_modules/
+lab1-csr/dist/
+/dist/
+.env*
+*.log
+.DS_Store
+.vscode/
+results/*.json
