@@ -49,6 +49,11 @@ try {
   assert.equal(await get('ssg'),ssg)
   assert.deepEqual(articles(await get('ssr')),articles(ssr))
   console.log('Worker PASS')
+  if (process.argv.includes('--serve')) {
+    console.log('CSR http://127.0.0.1:5173/   SSR http://127.0.0.1:3000/   SSG http://127.0.0.1:8080/')
+    console.log('Press Ctrl+C to stop.')
+    await new Promise(resolve => process.once('SIGINT', resolve))
+  }
 } finally {
   children.forEach(c => c.kill())
 }
