@@ -49,11 +49,25 @@ node verify.mjs
 
 ## 二、三种实现与证据
 
+下图取自本机实验截图，省略了浏览器个人信息、无关请求和本地目录。页面时间采用 UTC。
+
 ### 任务一 · CSR
 
 Vite 6 提供开发服务。初始文档包含空的 `<div id="app"></div>` 和入口脚本。脚本执行后，浏览器把固定数据渲染成 10 个 article。Network 中打开文档响应查找第一篇标题“浏览器收到的第一份 HTML”，再到 main.js 和 Elements 中搜索，可区分原始文档、脚本与实时 DOM。
 
 本机页面展示 10 篇文章，源码中只有空容器和脚本引用。Network 中 main.js 返回 304，浏览器复用了通过验证的缓存。
+
+![CSR 页面及十篇文章](results/csr.webp)
+
+*图 1　CSR 页面及十篇文章*
+
+![初始 HTML 的空容器与模块入口](results/shell.webp)
+
+*图 2　初始 HTML 的空容器与模块入口*
+
+![文档、样式表和 main.js 请求](results/network.webp)
+
+*图 3　文档、样式表和 main.js 请求*
 
 ### 任务二 · SSR
 
@@ -61,11 +75,39 @@ Express 4 在 GET 路由内读取时间并调用模板，返回含 10 篇正文�
 
 本机刷新前后的时间分别为 13:31:50.769 和 13:32:28.718 UTC。查看源码时生成的响应时间为 13:32:00.699 UTC，其中已有 10 篇正文。
 
+![SSR 首次显示的时间](results/before.webp)
+
+*图 4　SSR 首次显示的时间*
+
+![SSR 响应中的时间与完整正文](results/server.webp)
+
+*图 5　SSR 响应中的时间与完整正文*
+
+![点击刷新后的请求时间](results/after.webp)
+
+*图 6　点击刷新后的请求时间*
+
 ### 任务三 · SSG
 
 Node 脚本把标题、正文及构建时间写入 [dist/index.html](lab1-ssg/dist/index.html)。预览服务器只读文件。连续刷新页面，时间保持不变；另开终端从根目录运行 `node lab1-ssg/build-ssg.js` 后再刷新，时间才会改变。自动检查还逐字比较了 HTTP 响应与磁盘文件。
 
 本机重新构建后，文件大小为 4366 B，时间从 13:24:35.660 更新为 13:35:30.330 UTC。终端、页面和源码时间一致，刷新后仍为 13:35:30.330 UTC。
+
+![构建脚本输出的文件与时间](results/build.webp)
+
+*图 7　构建脚本输出的文件与时间*
+
+![构建文件大小为 4366 字节](results/size.webp)
+
+*图 8　构建文件大小为 4366 字节*
+
+![SSG 页面与构建时间](results/ssg.webp)
+
+*图 9　SSG 页面与构建时间*
+
+![构建时间和十篇正文已写入静态 HTML](results/static.webp)
+
+*图 10　构建时间和十篇正文已写入静态 HTML*
 
 ### 部署验证
 
@@ -104,6 +146,18 @@ SSG 首次测试出现 TRACING_ALREADY_STARTED，表中记录复测结果。性�
 本次本地测试中，SSR 和 SSG 的 FCP、LCP 均比 CSR 早约 200 ms。虽然 CSR 初始文档最小，浏览器仍要加载并执行 main.js 才能展示正文。SSR 和 SSG 的初始文档已经包含文章，可直接解析显示。两者在截图精度下绘制时间相同，无法据此判定哪一种更快。
 
 三者的 CLS 均为 0，加载过程中未记录到布局偏移。CSR 的 TBT 为 0 ms，首屏出现却最晚，说明阻塞时间与首次内容出现时间衡量的是不同现象。样本仅包含十篇本地短文，且运行环境存在开发服务器和扩展等变量，不能将差值全部归因于渲染方式。
+
+![CSR 的 Lighthouse 指标](results/csr-metrics.webp)
+
+*图 11　CSR 的 Lighthouse 指标*
+
+![SSR 的 Lighthouse 指标](results/ssr-metrics.webp)
+
+*图 12　SSR 的 Lighthouse 指标*
+
+![SSG 的 Lighthouse 指标](results/ssg-metrics.webp)
+
+*图 13　SSG 的 Lighthouse 指标*
 
 ## 四、思考题
 
